@@ -1,4 +1,4 @@
-#let byline = "Addition Chains Project"
+#let byline = "Adi Oltean with Codex and Astra"
 #set document(title: "Retaining three blocks in Mersenne addition chains", author: byline, date: datetime(year: 2026, month: 12, day: 10))
 #set page(paper: "a4", margin: (x: 28mm, top: 23mm, bottom: 24mm), numbering: "1")
 #set text(font: "Libertinus Serif", size: 11.5pt, lang: "en")
