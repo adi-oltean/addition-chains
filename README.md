@@ -1,6 +1,6 @@
 # Addition chains for Mersenne numbers
 
-A chain for $2^{79}-1$ can retain blocks of widths 19, 39, and 40 in 87 additions. The shortest carry-free chain retaining those widths takes 88. The note proves this separation for an infinite family, gives a strict Scholz–Brauer inequality at $n=69{,}759$, and derives lower bounds for chains with a limited number of binary carries. [Research note](NOTE.md)
+A chain for $2^{79}-1$ can retain blocks of widths 19, 39, and 40 in 87 additions. The shortest carry-free chain retaining those widths takes 88. The note proves this separation for an infinite family, gives a strict Scholz–Brauer inequality at $n=69{,}759$, and derives lower bounds for chains with a limited number of binary carries. [Paper (PDF)](paper/retained-blocks.pdf) · [Typst source](paper/retained-blocks.typ) · [Companion note](NOTE.md)
 
 ## Check the proofs
 
@@ -12,6 +12,12 @@ lake env lean Audit.lean
 ```
 
 The first command builds every result in the note. The second prints the axiom dependencies of the named theorems. The retained-block comparison, the nine-bit family, the graph equivalence and the three-bit optimum use only `propext`, `Classical.choice` and `Quot.sound`. Lean checks the output witness at 69,759 in its kernel. The lower bound on the input chain for that example and two finite searches in the 501,203 bound also rely on Lean’s native evaluator. [Axiom audit](Audit.lean)
+
+To reproduce the PDF with Typst 0.14.2, run the following command from the repository root. The source uses the fonts bundled with Typst.
+
+```sh
+typst compile --ignore-system-fonts paper/retained-blocks.typ paper/retained-blocks.pdf
+```
 
 ## Find a result
 
