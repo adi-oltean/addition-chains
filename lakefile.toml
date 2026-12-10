@@ -1,0 +1,60 @@
+name = "additionChains"
+defaultTargets = ["AdditionChains"]
+
+[[require]]
+name = "ksformal"
+git = "https://github.com/NeillClift/knuth-stolarsky.git"
+rev = "96698ca37fde50361f8b6a0d3d070ed56fcccb8e"
+
+[[lean_lib]]
+name = "Scholz"
+precompileModules = true
+
+[[lean_lib]]
+name = "ScholzCarryFamily"
+
+[[lean_lib]]
+name = "ScholzCarryPair"
+
+[[lean_lib]]
+name = "ScholzCheckpoint"
+
+[[lean_lib]]
+name = "ScholzCircuit"
+
+[[lean_lib]]
+name = "ScholzCopies"
+
+[[lean_lib]]
+name = "ScholzDigits"
+
+[[lean_lib]]
+name = "ScholzFreeShift"
+
+[[lean_lib]]
+name = "ScholzHansen"
+
+[[lean_lib]]
+name = "ScholzOdd"
+precompileModules = true
+
+[[lean_lib]]
+name = "ScholzPathCount"
+
+[[lean_lib]]
+name = "ScholzPopulation"
+
+[[lean_lib]]
+name = "ScholzShiftWidth"
+
+[[lean_lib]]
+name = "ScholzSmallStrict"
+
+[[lean_lib]]
+name = "ScholzSparse"
+
+[[lean_lib]]
+name = "ScholzTightCarry"
+
+[[lean_lib]]
+name = "AdditionChains"
