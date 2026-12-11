@@ -6,7 +6,7 @@
 #set heading(numbering: none)
 #show link: set text(fill: rgb("#244d68"))
 #let repo = "https://github.com/adi-oltean/addition-chains"
-#let rev = "cf7344de7f9e7733da765144532c20b7f72cdfd4"
+#let rev = "v0.2.0"
 #let src(file, label) = link(repo + "/blob/" + rev + "/" + file, label)
 #align(center)[
   #text(size: 21pt, weight: "bold")[Retaining three blocks in\ Mersenne addition chains]
@@ -15,7 +15,7 @@
 ]
 #v(4pt)
 
-*Abstract.* A chain for $2^79-1$ can retain shifted copies of the blocks of widths 19, 39 and 40 in 87 additions. Every carry-free chain retaining those widths takes at least 88, and 88 is attainable. We prove this separation for an infinite family and use one retained block to obtain a strict Scholz–Brauer inequality at exponent 69,759. The constructions, lower bounds and numerical certificate have Lean formalizations.
+*Abstract.* A chain for $2^79-1$ can retain shifted copies of the blocks of widths 19, 39 and 40 in 87 additions. Every carry-free chain retaining those widths takes at least 88, and 88 is attainable. We prove this separation for an infinite family. Reusing a retained block gives strict Scholz–Brauer inequality at 69,759 and for every exponent $2^j(143 dot 2^k+71)$ with $k>=187$. Copying sufficiently separated blocks gives arbitrarily large strict examples at each small-step count $s>=5$. Lean checks the constructions and lower bounds.
 
 = 1. The example at width 79
 
@@ -82,7 +82,53 @@ Sixteen additions reach at most $2^16<69759$. For each length from 17 through 20
 $ ell(M(69759)) <= 69778 < 69779 = 69759-1+ell(69759). $
 Clift previously gave strict instances [1]. The output certificate here establishes an upper bound on the minimum length.
 
-*Verification.* The #src("ScholzCarryPair.lean")[retained-block proofs] use only standard Lean axioms. The #src("ScholzSmallStrict.lean")[numerical certificate] includes a second output witness replayed by the kernel. The finite input-length exclusion uses native evaluation. The #src("README.md")[build instructions] and #src("Audit.lean")[axiom audit] correspond to proof revision #raw("cf7344d"). The proof development and manuscript preparation used Codex.
+#pagebreak()
+= 5. Strict inequality on an infinite family
+
+*Theorem.* For integers $k>=187$ and $j>=0$, let $v=143 dot 2^k+71$ and $n=2^j v$. Then
+$ ell(n)=j+k+12, quad ell(M(n)) <= n-1+j+k+11. $
+The binary method uses $j+k+15$ additions on the input because 143 has five set bits, 71 has four, and the leading bit of $n$ is in position $j+k+7$.
+
+*The output construction.* Use §2 at $r=5$. It reaches $M(143)$ in 152 additions with $4M(71)$ available. Double the width $k-1$ times, then apply the final insertion from §4 at width $2^(k-1) dot 143$ with $b=71$. These steps add $v-143+k+1$ to the length, giving $v+k+10$ in total. Each further width doubling from $w$ to $2w$ costs $w+1$, so $j$ such doublings give the asserted upper bound at $n$.
+
+*Why the input costs exactly this much.* The 11-step chain
+$ 1,2,3,4,8,16,32,35,70,71,142,143 $
+retains 71. Double 143 a total of $k$ times, add 71, then double $j$ times. This gives the upper bound $j+k+12$.
+
+For the lower bound put $h=j+k$. We use the #src("ScholzPrimeGap.lean")[prime-block deletion lemma]. For a chain of length $L<=h+11$ at $n$, deleting the separated low block yields a chain at $2^h dot 143$. Either deletion saves at least two steps, or it saves at least one and leaves a copy $2^i dot 71$ with $i<=j$. The lemma follows by representing the chain as shifted sums and projecting onto the high block. The low block has value $2^j dot 71$. In any factorization of this value, the odd prime 71 occurs on just one side. The #src("ScholzGapFilter.lean")[projection] bounds the number of unequal additions by 12 and uses a borrow span of four bit positions. Its sufficient separation is $12(11+4)+floor(log_2 71)+1=187$. Its #src("ScholzPrimeProjection.lean")[factor argument] uses transposition of addition programs in the sense of Olivos [5].
+
+In the first case the projected chain has length at most $h+9$. The Knuth–Stolarsky bound at $2^h dot 143$ gives at least $h+10$. In the second case, reaching $2^i dot 71$ costs at least $i+9$ by the #src("ScholzIntervalInput.lean")[checked input bound]. From there the chain needs at least $h-i+2$ more steps because $2 dot 71<143$ and each addition at most doubles its maximum. Hence even the projected chain needs $h+11$ steps, contradicting the saving. This establishes the exact input length.
+
+#pagebreak()
+= 6. Strict examples at every small-step count from five onward
+
+Write $s(n)=ell(n)-floor(log_2 n)$. For every integer $r>=0$ there are arbitrarily large odd $u$ with $nu(u)=9 dot 2^r$ and $s(u)=5+r$. Every multiple $2^j u$, $j>=0$, has that same small-step count and satisfies strict Scholz–Brauer inequality. #src("ScholzPrimeGap.lean")[Lean theorem and induction.]
+
+For $r=0$, take $u=143 dot 2^k+71$ from §5 and increase $k$ as needed. For the induction step, form $v=2^t u+u$ with the two copies far enough apart. The number of set bits doubles, and $floor(log_2 v)=t+floor(log_2 u)$.
+
+To count input additions, write $ell_("st")(u)$ for the eventual value of $ell(2^j u)-j$, as in Altman's stable length [4]. The induction hypothesis makes this difference constant for every $j$. The #src("ScholzGapCopies.lean")[separated-copy lemma] then gives
+$ ell(2^j v)=ell(2^j u)+t+1 $
+for every $j$ once $t$ exceeds a computable bound depending only on $u$. Saving $2^j u$, doubling it $t$ times, and adding the saved value attains this cost. Projecting away the separated low copy gives the matching lower bound. Thus $s(2^j v)=s(2^j u)+1$.
+
+For the output, set $a=2^j u$ and $b=2^j v=(2^t+1)a$. Starting at $M(a)$, double the width $t$ times and append the saved $a$-bit block. The width increments telescope to $b-a$ doublings and there are $t+1$ joins. Consequently
+$ ell(M(b)) <= ell(M(a))+(b-a)+(t+1). $
+The allowance $b-1+ell(b)$ grows by exactly this amount relative to the allowance at $a$. The strict saving at $a$ therefore persists at $b$, completing the induction.
+
+The #src("AdditionChains.lean")[combined theorem] also shows that all these inputs beat the binary method. Its excess over $floor(log_2 n)$ is $nu(n)-1=9 dot 2^r-1$, which exceeds $5+r$ at every $r>=0$.
+
+#pagebreak()
+= 7. An exact minimum with two retained blocks
+
+What happens if carries are allowed throughout and the prescribed widths can shift independently? For $M(16)=65535$ with retained widths 9 and 13, the unrestricted minimum is *22 additions*. Here is a chain attaining it with both blocks unshifted.
+#align(center)[$1,2,3,6,12,15,30,60,120,240,255,510,511,$\
+$1022,2044,4088,8176,8191,16382,32764,65528,65534,65535.$]
+The retained values are $511=M(9)$ and $8191=M(13)$.
+
+A copy of $M(9)$ can have shift 0 through 7. A copy of $M(13)$ can have shift 0 through 3. Any larger shift exceeds the endpoint. For each of the 32 pairs, order the two retained values and split a candidate chain into the three segments ending at those values and at 65,535. The checker tries segment lengths totaling at most 21. It bounds each intermediate maximum by the growth still needed, keeps the previously computed entries available across segment boundaries, and tests sums of earlier entries. The completeness proof sends every valid candidate to an accepted search case. Native evaluation rejects all 32 pairs. #src("ScholzSeed16.lean")[Lean certificate.]
+
+There is a six-addition input chain $1,2,4,8,9,13,16$ containing both auxiliary widths. Its ordinary lifting allowance is $16-1+6=21$. Thus a lift that promises copies of *both* prescribed blocks can exceed that allowance even with arbitrary shifts and carries.
+
+*Verification.* The retained-block family, both infinite strictness results and their input lower bounds use only standard Lean axioms. The width-16 exclusion and the finite input-length exclusion at 69,759 use Lean's native evaluator. Lean's kernel checks the explicit output witnesses. The repository includes the #src("README.md")[build commands] and the #src("Audit.lean")[axiom audit] for this edition. The proof development and manuscript preparation used Codex.
 
 *References*
 
@@ -91,3 +137,7 @@ Clift previously gave strict instances [1]. The output certificate here establis
 [2] Hatem M. Bahig. #link("https://doi.org/10.7546/nntdm.2022.28.2.276-280")[A note on the Aiello–Subbarao conjecture on addition chains]. _Notes on Number Theory and Discrete Mathematics_ 28(2), 276–280, 2022.
 
 [3] Neill Clift. #link("https://www.additionchains.com/KnuthStolarsky.html")[The Knuth–Stolarsky Conjecture]. Statement and formal proof.
+
+[4] Harry Altman. #link("https://arxiv.org/abs/1409.1627")[Internal structure of addition chains: well-ordering]. _Theoretical Computer Science_ 721, 54–69, 2018.
+
+[5] Jorge Olivos. #link("https://doi.org/10.1016/0196-6774(81)90003-1")[On vectorial addition chains]. _Journal of Algorithms_ 2, 13–21, 1981.

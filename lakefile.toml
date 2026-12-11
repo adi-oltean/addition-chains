@@ -58,3 +58,46 @@ name = "ScholzTightCarry"
 
 [[lean_lib]]
 name = "AdditionChains"
+
+[[lean_lib]]
+name = "ScholzDyadic"
+
+[[lean_lib]]
+name = "ScholzGap"
+
+[[lean_lib]]
+name = "ScholzGapCopies"
+
+[[lean_lib]]
+name = "ScholzGapFilter"
+
+[[lean_lib]]
+name = "ScholzIntervalInput"
+
+[[lean_lib]]
+name = "ScholzIntervalSearch"
+
+[[lean_lib]]
+name = "ScholzLegSearch"
+precompileModules = true
+
+[[lean_lib]]
+name = "ScholzNormalizedInput"
+
+[[lean_lib]]
+name = "ScholzPrimeGap"
+
+[[lean_lib]]
+name = "ScholzPrimeLayout"
+
+[[lean_lib]]
+name = "ScholzPrimeProjection"
+
+[[lean_lib]]
+name = "ScholzSeed16"
+
+[[lean_lib]]
+name = "ScholzStableMersenne"
+
+[[lean_lib]]
+name = "ScholzTranspose"

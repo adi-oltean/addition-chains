@@ -24,7 +24,7 @@ theorem polynomial_weight (p : ℕ[X]) : wt (p.eval 2)≤p.eval 1 := by
     simp only [eval_monomial,one_pow,Nat.mul_comm a,one_mul,digitValue_weight_shift]
     exact weight_le_self a
 
-private theorem takeTerm (p : ℕ[X]) (h : 0<p.coeff i) : ∃ r, p=X^i+r := by
+theorem takeTerm (p : ℕ[X]) (h : 0<p.coeff i) : ∃ r, p=X^i+r := by
   induction p using Polynomial.induction_on' with
   | add p q hp hq =>
     rw [coeff_add] at h

@@ -15,3 +15,10 @@ import AdditionChains
 #print axioms Scholz.FreeShift.Layout.carry_accounting
 #print axioms Scholz.FreeShift.Layout.three_bits_few_carries
 #print axioms Scholz.FreeShift.Layout.ordinary_501203
+
+#print axioms Scholz.Gap.Filter.length_143_71
+#print axioms Scholz.Gap.Filter.strict_143_71
+#print axioms Scholz.Gap.Filter.strict_at_each_small_step
+#print axioms Scholz.Milestones.shifted_minimum_16
+#print axioms Scholz.Milestones.no_uniform_shifted_lift
+#print axioms Scholz.strict_subbinary_examples

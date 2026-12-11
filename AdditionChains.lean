@@ -1,3 +1,5 @@
+import ScholzPrimeGap
+import ScholzSeed16
 import ScholzTightCarry
 
 /-! Selected results on ordinary addition chains for Mersenne numbers. -/
@@ -34,5 +36,29 @@ theorem subbinary_nine_bit_family (r : Nat) (hr : 6 ≤ r) :
   have log := (Nat.le_log2 (n := 34 * 2 ^ r + 127) (by omega)).2 lower
   refine ⟨zs, ?_, by omega, by omega⟩
   simpa only [Nat.mul_comm 34] using cut.start_chain
+
+/-- At each small-step count from five onward, arbitrarily large odd
+exponents and all their dyadic multiples beat the binary input method
+and satisfy strict Scholz–Brauer inequality. -/
+theorem strict_subbinary_examples (r bound : Nat) :
+    ∃ n≥bound, Odd n ∧ digitValue 1 n=9*2^r ∧ ∀ j : Nat, let v := 2^j*n
+      Dyadic.minLength v=j+n.log2+5+r ∧
+      Dyadic.minLength v < v.log2+(digitValue 1 v-1) ∧
+      Dyadic.minLength (M v) < v-1+Dyadic.minLength v := by
+  obtain ⟨n,large,odd,bits,ray⟩ := Gap.Filter.strict_at_each_small_step r bound
+  have pos : 0<n := by obtain ⟨a,ha⟩ := odd; omega
+  have excess : 5+r < 9*2^r-1 := by
+    have := Nat.lt_two_pow_self (n:=r)
+    omega
+  refine ⟨n,large,odd,bits,?_⟩
+  intro j
+  dsimp only
+  have low : 2^(j+n.log2) ≤ 2^j*n := by
+    rw [Nat.pow_add]
+    exact Nat.mul_le_mul_left _ (Nat.log2_self_le (by omega))
+  have log := (Nat.le_log2 (Nat.ne_of_gt (Nat.mul_pos (Nat.two_pow_pos j) pos))).2 low
+  refine ⟨(ray j).1,?_,(ray j).2⟩
+  rw [(ray j).1,digitValue_weight_shift,bits]
+  omega
 
 end Scholz

@@ -515,7 +515,7 @@ private theorem Segment.uncons (h : Segment x xs u us (k+1)) :
       obtain ⟨a,ha,b,hb,hg,tail⟩ := ih prev
       exact ⟨a,ha,b,hb,hg,.step tail hp hq inc⟩
 
-private theorem Chain.full_segment (c : Chain u us) : Segment 1 [] u us us.length := by
+theorem Chain.full_segment (c : Chain u us) : Segment 1 [] u us us.length := by
   induction c with
   | one => exact .start .one
   | add _ ha hb inc ih => exact .step ih ha hb inc
@@ -868,13 +868,13 @@ private theorem pairTest_complete (ord : vs.Pairwise (· ≥ ·)) (ha : a ∈ vs
       exact Or.inl (untilSmall_complete (ord.imp (fun h => Nat.add_le_add_left h v)) ha large success)
     exact Or.inr (ih (List.pairwise_cons.mp ord).2 h1 h2)
 
-private def climb (floor : Nat) (test : Nat → List Nat → Bool) : Nat → Nat → List Nat → Bool
+def climb (floor : Nat) (test : Nat → List Nat → Bool) : Nat → Nat → List Nat → Bool
   | 0,t,xs => test t xs
   | k+1,t,xs =>
     pairTest (max (t+1) ((floor-1)/2^k+1))
       (fun v => climb floor test k v (t::xs)) (t::xs)
 
-private theorem climb_complete (h : Segment x xs u us k) (large : floor ≤ u) (ok : test u us = true) :
+theorem climb_complete (h : Segment x xs u us k) (large : floor ≤ u) (ok : test u us = true) :
     climb floor test k x xs = true := by
   induction k generalizing x xs with
   | zero => cases h; exact ok
@@ -887,7 +887,7 @@ private theorem climb_complete (h : Segment x xs u us k) (large : floor ≤ u) (
     have lower : (floor-1)/2^k < a+b := (Nat.div_lt_iff_lt_mul p).mpr (by omega)
     exact pairTest_complete (ordered h.start_chain) ha hb (by omega) (ih tail)
 
-private theorem split (h : Segment x xs u us (d+k)) :
+theorem split (h : Segment x xs u us (d+k)) :
     ∃ v vs, Segment x xs v vs d ∧ Segment v vs u us k := by
   induction k generalizing u us with
   | zero => exact ⟨_,_,h,.start h.chain⟩
@@ -977,5 +977,31 @@ theorem CutTest.lower (cut : CutTest n k) (c : Chain n xs) (size : 2^q < n) (roo
   · omega
 
 end Tail
+
+/-- Inserting a saved block also produces a shifted block of width t+b.
+Its shift is the shift of the saved operand, so it can be used again. -/
+theorem insertShifted_keep_join {t b s : Nat} (ht : 0 < t) (hb : 0 < b)
+    (c : Chain (M t) xs) (saved : 2^s * M b ∈ M t :: xs) (hs : s ≤ t) :
+    ∃ zs, Chain (M (2*t+b)) zs ∧ zs.length=xs.length+(t+b+2) ∧
+      2^s*M (t+b)∈M (2*t+b)::zs ∧ ∀ z∈M t::xs, z∈M (2*t+b)::zs := by
+  have h := appendShifted (u := 0) (v := s) ht hb (by simpa using c) (by simpa using saved) (by omega)
+  simp only [Nat.pow_zero, Nat.one_mul, Nat.sub_zero] at h
+  obtain ⟨ys, cy, len, keep⟩ := h
+  have orig := keep (M t) (by simp)
+  have h' := appendShifted (v := 0) (by omega : 0<t+b) ht cy (by simpa using orig)
+    (by omega)
+  simp only [Nat.pow_zero, Nat.one_mul, Nat.zero_add] at h'
+  obtain ⟨zs, cz, len', keep'⟩ := h'
+  rw [show 2*t+b=t+b+t by omega]
+  exact ⟨zs,cz,by omega,keep' _ List.mem_cons_self,fun z hz => keep' z (keep z hz)⟩
+
+namespace Segment
+
+theorem retain (h : Segment x xs u us k) : ∀ v ∈ x :: xs, v ∈ u :: us := by
+  induction h with
+  | start => exact fun _ hv => hv
+  | step _ _ _ _ ih => exact fun _ hv => List.mem_cons_of_mem _ (ih _ hv)
+
+end Segment
 
 end Scholz

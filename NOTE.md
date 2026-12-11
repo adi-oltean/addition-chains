@@ -32,6 +32,12 @@ $$\ell(2^{69759}-1)\le69{,}778<69{,}779=69{,}759-1+\ell(69{,}759).$$
 
 The numerical claim about the output is an upper bound. Clift previously exhibited strict inequalities. The family theorem above asserts the weak inequality throughout the family. [Strict witness](ScholzSmallStrict.lean) · [Clift’s earlier strict example](https://www.additionchains.com/ExactScholz2.html)
 
+## Strict inequality throughout an infinite family
+
+For $k\ge187$ and $j\ge0$, let $n=2^j(143\cdot2^k+71)$. Its input length is exactly $j+k+12$. Reusing the 71-bit block from the width-143 construction gives $\ell(M(n))\le n-1+j+k+11$, at least one addition below the allowance. A sufficiently separated copy of an exponent preserves that saving and raises its small-step count $\ell(n)-\lfloor\log_2 n\rfloor$ by one. Iterating gives arbitrarily large odd strict examples at every count from five onward. The saving holds at every dyadic multiple of each example. [Family and induction](ScholzPrimeGap.lean) · [Separated-copy bounds](ScholzGapCopies.lean)
+
+At width 16, the shortest ordinary chain retaining shifted copies of $M(9)$ and $M(13)$ takes 22 additions. A native finite check excludes all 32 pairs of allowed shifts at length at most 21. An explicit kernel-checked chain attains 22 with both blocks unshifted. [Certificate](ScholzSeed16.lean)
+
 ## What changes when shifts have a cost?
 
 A shift-and-add graph starts at 1. A gate adds two earlier values, either of which may first be shifted left. With shifts free, the exact gate count for $M(n)$ is $\lfloor\log_2 n\rfloor+2$ whenever $n$ has exactly three set bits. In an ordinary chain for $M(n)$, the same expression is a lower bound on the number of unequal-operand additions whenever $n$ has at least three set bits. [Free-shift and ordinary-chain theorems](ScholzShiftWidth.lean)

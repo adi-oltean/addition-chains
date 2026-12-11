@@ -113,6 +113,48 @@ theorem Steps.rows (h : Steps t xs j) :
       · obtain ⟨r,hr,k,le,eq⟩ := (mem _).mpr old
         exact ⟨r,List.mem_cons_of_mem _ hr,k,le,eq⟩
 
+/-- Twice the growth bound for successive unequal additions. The entries
+are consecutive Fibonacci numbers, starting at 2 and 1. -/
+def fibPair : Nat → Nat × Nat
+  | 0 => (2,1)
+  | j+1 => let (x,y) := fibPair j; (x+y,x)
+
+private theorem fibRatio (j : Nat) : (fibPair j).2≤(fibPair j).1 ∧
+    (fibPair j).1≤(fibPair j).2+(fibPair j).2 := by
+  induction j with
+  | zero => decide
+  | succ j ih => simp only [fibPair]; omega
+
+private theorem before_max (h : Chain t xs) (mem : v∈xs) : v≤xs.headD 0 := by
+  cases h with
+  | one => simp at mem
+  | add prev _ _ _ => exact prev.max_entry _ mem
+
+/-- With d doublings and j unequal additions, twice the largest entry is
+at most 2^d F(j+3). The second-largest entry has F(j+2) in this bound. -/
+theorem Steps.growth (h : Steps t xs j) : j≤xs.length ∧
+    2*t ≤ 2^(xs.length-j)*(fibPair j).1 ∧
+    2*xs.headD 0 ≤ 2^(xs.length-j)*(fibPair j).2 := by
+  induction h with
+  | one => decide
+  | @double t xs j a prev ha _ ih =>
+    obtain ⟨count,head,_⟩ := ih
+    have small := prev.chain.max_entry a ha
+    have ratio := Nat.mul_le_mul_left (2^(xs.length-j)) (fibRatio j).2
+    rw [Nat.mul_add] at ratio
+    simp only [List.length_cons,List.headD_cons,show xs.length+1-j=xs.length-j+1 by omega,
+      Nat.pow_succ,Nat.mul_right_comm (2^(xs.length-j)) 2]
+    omega
+  | @join t xs j a b prev ha hb different _ ih =>
+    obtain ⟨count,head,second⟩ := ih
+    have boundA := prev.chain.max_entry a ha
+    have boundB := prev.chain.max_entry b hb
+    have earlier : a∈xs ∨ b∈xs := by simp only [List.mem_cons] at ha hb; grind
+    have cap : a+b≤t+xs.headD 0 := by
+      rcases earlier with mem|mem <;> have := before_max prev.chain mem <;> omega
+    simp only [List.length_cons,List.headD_cons,Nat.add_sub_add_right,fibPair,Nat.mul_add]
+    omega
+
 end OddSeed
 
 end Scholz

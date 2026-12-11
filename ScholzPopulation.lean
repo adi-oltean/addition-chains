@@ -58,4 +58,20 @@ theorem scholz_carry_suffix_separated (r k : Nat) (hr : 3≤r) (hk : 3≤k)
     (gap : r+1<k ∨ k+3<r+1) : ScholzAt (carrySuffixWidth r k) :=
   scholz_carry_suffix_of_thurber (fun c h => c.nine_bits_lower h) r k hr hk gap
 
+/-- Counting the n set bits of M(n) gives a lower bound on the output
+side of the conjecture for every positive exponent. -/
+theorem mersenne_length_lower (hn : 0<n) (c : Chain (M n) xs) :
+    n-1+Nat.clog 2 n≤xs.length := by
+  cases n with
+  | zero => omega
+  | succ k =>
+    have p := Nat.two_pow_pos k
+    have m : M (k+1)=2^k*2-1 := by rw [M,Nat.pow_succ]
+    have log : (M (k+1)).log2=k := (Nat.log2_eq_iff (by omega)).2
+      ⟨by omega,by rw [Nat.pow_succ]; omega⟩
+    obtain ⟨a,h,_⟩ := c.indexed
+    have lower := KS.knuth_stolarsky (M (k+1)) (by omega) xs.length a h
+    rw [← Nat.log2_eq_log_two,log,KS.Endpoint.digit_sum_eq_population,population_eq_weight,weight_mersenne] at lower
+    exact lower
+
 end Scholz
