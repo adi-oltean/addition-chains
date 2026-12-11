@@ -6,7 +6,7 @@
 #set heading(numbering: none)
 #show link: set text(fill: rgb("#244d68"))
 #let repo = "https://github.com/adi-oltean/addition-chains"
-#let rev = "v0.2.0"
+#let rev = "v0.3.0"
 #let src(file, label) = link(repo + "/blob/" + rev + "/" + file, label)
 #align(center)[
   #text(size: 21pt, weight: "bold")[Retaining three blocks in\ Mersenne addition chains]
@@ -117,18 +117,25 @@ The allowance $b-1+ell(b)$ grows by exactly this amount relative to the allowanc
 The #src("AdditionChains.lean")[combined theorem] also shows that all these inputs beat the binary method. Its excess over $floor(log_2 n)$ is $nu(n)-1=9 dot 2^r-1$, which exceeds $5+r$ at every $r>=0$.
 
 #pagebreak()
-= 7. An exact minimum with two retained blocks
+= 7. The cost of retaining one or two blocks
 
-What happens if carries are allowed throughout and the prescribed widths can shift independently? For $M(16)=65535$ with retained widths 9 and 13, the unrestricted minimum is *22 additions*. Here is a chain attaining it with both blocks unshifted.
+*Unrestricted minimum at width 16.* For $M(16)=65535$, retaining widths 9 and 13 takes at least *22 additions*, even with arbitrary shifts and carries. Both blocks occur unshifted in this 22-step chain.
 #align(center)[$1,2,3,6,12,15,30,60,120,240,255,510,511,$\
 $1022,2044,4088,8176,8191,16382,32764,65528,65534,65535.$]
 The retained values are $511=M(9)$ and $8191=M(13)$.
 
-A copy of $M(9)$ can have shift 0 through 7. A copy of $M(13)$ can have shift 0 through 3. Any larger shift exceeds the endpoint. For each of the 32 pairs, order the two retained values and split a candidate chain into the three segments ending at those values and at 65,535. The checker tries segment lengths totaling at most 21. It bounds each intermediate maximum by the growth still needed, keeps the previously computed entries available across segment boundaries, and tests sums of earlier entries. The completeness proof sends every valid candidate to an accepted search case. Native evaluation rejects all 32 pairs. #src("ScholzSeed16.lean")[Lean certificate.]
+The endpoint allows shifts 0 through 7 for $M(9)$ and 0 through 3 for $M(13)$. For each of the 32 pairs, sort the retained values and split the chain into three segments ending at these values and at $M(16)$. The checker tries segment lengths totaling at most 21, retains earlier entries across segments, and prunes sums too small to reach the next endpoint. The completeness lemma covers every candidate. Native evaluation excludes all 32 pairs. #src("ScholzSeed16.lean")[Lean certificate.]
 
-There is a six-addition input chain $1,2,4,8,9,13,16$ containing both auxiliary widths. Its ordinary lifting allowance is $16-1+6=21$. Thus a lift that promises copies of *both* prescribed blocks can exceed that allowance even with arbitrary shifts and carries.
+The input chain $1,2,4,8,9,13,16$ contains both widths. Its lifting allowance, $16-1+6=21$, falls one short of the minimum with both blocks retained.
 
-*Verification.* The retained-block family, both infinite strictness results and their input lower bounds use only standard Lean axioms. The width-16 exclusion and the finite input-length exclusion at 69,759 use Lean's native evaluator. Lean's kernel checks the explicit output witnesses. The repository includes the #src("README.md")[build commands] and the #src("Audit.lean")[axiom audit] for this edition. The proof development and manuscript preparation used Codex.
+*Carry-free minima at power-of-two widths.* Let $n=32 dot 2^k$, $k>=0$. Each row gives the minimum length of a carry-free chain ending at $M(n)$ that retains the listed widths. The shifts may be chosen independently.
+
+#table(columns: (1.35fr, 1fr, 1fr), align: (left,center,center), stroke: none, inset: (x: 4pt, y: 3pt),
+ table.header([*Required widths*],[*At $n=32$*],[*At $n=32 dot 2^k$*]), table.hline(stroke: 0.6pt),
+ [17],[37],[$n+k+5$], [25],[38],[$n+k+6$], [17 and 25],[39],[$n+k+7$], table.hline(stroke: 0.4pt))
+The width-32 witnesses retain the required blocks unshifted. From $M(n)$, double $n$ times and add the saved $M(n)$ to reach $M(2n)$ in $n+1$ more steps. This gives all three upper bounds. Counting doublings and the additions needed to reach each required binary weight gives the individual lower bounds. For the joint bound, saving one step would force a unique sequence of weights at the doubled width. Tracking individual bits through its sums rules out retaining both blocks. #src("ScholzPowerCache.lean")[Witnesses and lower bounds.]
+
+*Verification.* The carry-free minima and infinite strictness theorems use only standard Lean axioms. The input exclusion at 69,759 and the 21-step exclusion at width 16 use native evaluation. The kernel checks the explicit output witnesses. See the #src("README.md")[build commands] and #src("Audit.lean")[axiom audit]. The proof development and manuscript preparation used Codex.
 
 *References*
 

@@ -28,6 +28,7 @@ typst compile --ignore-system-fonts paper/retained-blocks.typ paper/retained-blo
 | Exact input lengths and strict inequality for the family with coefficients 143 and 71 | `length_143_71`, `strict_143_71` | [Strict family](ScholzPrimeGap.lean) |
 | Arbitrarily large odd strict examples at every small-step count of at least five, including all their dyadic multiples | `strict_at_each_small_step` | [Separated copies and induction](ScholzPrimeGap.lean) |
 | Strict saving on both the input binary method and the output allowance at every such count | `strict_subbinary_examples` | [Combined theorem](AdditionChains.lean) |
+| Exact carry-free costs of retaining width 17, width 25, or both at every width $32\cdot2^k$ | `single_block_minimum`, `carry_free_minimum` | [One or two retained blocks](ScholzPowerCache.lean) |
 | Exact 22-step minimum at width 16 retaining widths 9 and 13, with arbitrary shifts and carries | `shifted_minimum_16` | [Witness and finite exclusion](ScholzSeed16.lean) |
 | Explicit output and strict inequality at 69,759 | `witness_69759`, `shortest_69759`, `strict_69759` | [Numerical witness](ScholzSmallStrict.lean) |
 | Unequal-addition lower bound and exact three-bit cost with free shifts | `ordinary_joins`, `exact_three_bits` | [Counting additions](ScholzShiftWidth.lean) |

@@ -274,4 +274,58 @@ theorem CarryFree.weightProfile (c : CarryFree (M n) xs d j) :
   exact ⟨zs,chain,len,fun w _ s mem => by
     simpa only [digitValue_weight_shift,weight_mersenne] using keep _ mem⟩
 
+
+theorem bit_of_disjoint_sum (dis : a &&& b=0) (bit : b.testBit k=true) :
+    (a+b).testBit k=true := by
+  induction k generalizing a b with
+  | zero =>
+    have := (disjoint_parts dis).1
+    simp only [Nat.testBit_zero,decide_eq_true_eq] at bit ⊢
+    omega
+  | succ k ih =>
+    have ⟨lo,sub⟩ := disjoint_parts dis
+    simp only [Nat.testBit_add_one] at bit ⊢
+    exact (show (a+b)/2=a/2+b/2 by omega) ▸ ih sub bit
+
+/-- Check proposed entries in decreasing order. Prefer a saved half for
+even entries, otherwise look for a pair with disjoint supports. -/
+def carryCheck (t : Nat) : List Nat → Option (Nat × Nat)
+  | [] => if t=1 then some (0,0) else none
+  | p::ps => do
+    let (d,j) ← carryCheck p ps
+    if p ≥ t then none
+    else if ∃ a ∈ p::ps, t=a+a then some (d+1,j)
+    else if ∃ a ∈ p::ps, ∃ b ∈ p::ps, t=a+b ∧ a &&& b=0 then some (d,j+1)
+    else none
+
+theorem carryCheck_sound (ok : carryCheck t xs = some (d,j)) : CarryFree t xs d j := by
+  induction xs generalizing t d j with
+  | nil =>
+    simp only [carryCheck] at ok
+    split at ok
+    · rename_i ht
+      subst t; cases ok; exact .one
+    · contradiction
+  | cons p ps ih =>
+    simp only [carryCheck] at ok
+    cases prev : carryCheck p ps with
+    | none => simp [prev] at ok
+    | some dj =>
+      obtain ⟨pd,pj⟩ := dj
+      simp only [prev] at ok
+      split at ok
+      · contradiction
+      · rename_i inc
+        split at ok
+        · rename_i doubled
+          obtain ⟨a,ha,rfl⟩ := doubled
+          cases ok
+          exact .double (ih prev) ha (by omega)
+        · split at ok
+          · rename_i joined
+            obtain ⟨a,ha,b,hb,rfl,dis⟩ := joined
+            cases ok
+            exact .join (ih prev) ha hb (by omega) dis
+          · contradiction
+
 end Scholz

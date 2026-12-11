@@ -1,3 +1,4 @@
+import ScholzPowerCache
 import ScholzPrimeGap
 import ScholzSeed16
 import ScholzTightCarry

@@ -38,6 +38,8 @@ For $k\ge187$ and $j\ge0$, let $n=2^j(143\cdot2^k+71)$. Its input length is exac
 
 At width 16, the shortest ordinary chain retaining shifted copies of $M(9)$ and $M(13)$ takes 22 additions. A native finite check excludes all 32 pairs of allowed shifts at length at most 21. An explicit kernel-checked chain attains 22 with both blocks unshifted. [Certificate](ScholzSeed16.lean)
 
+For $n=32\cdot2^k$ with $k\ge0$, the minimum carry-free length for $M(n)$ is $n+k+5$ when width 17 is required, $n+k+6$ when width 25 is required, and $n+k+7$ when both are required. The lower bounds allow independent shifts, and all three upper bounds retain the required blocks unshifted. At width 32 these costs are 37, 38 and 39 additions. [Exact minima](ScholzPowerCache.lean)
+
 ## What changes when shifts have a cost?
 
 A shift-and-add graph starts at 1. A gate adds two earlier values, either of which may first be shifted left. With shifts free, the exact gate count for $M(n)$ is $\lfloor\log_2 n\rfloor+2$ whenever $n$ has exactly three set bits. In an ordinary chain for $M(n)$, the same expression is a lower bound on the number of unequal-operand additions whenever $n$ has at least three set bits. [Free-shift and ordinary-chain theorems](ScholzShiftWidth.lean)

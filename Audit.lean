@@ -22,3 +22,6 @@ import AdditionChains
 #print axioms Scholz.Milestones.shifted_minimum_16
 #print axioms Scholz.Milestones.no_uniform_shifted_lift
 #print axioms Scholz.strict_subbinary_examples
+
+#print axioms Scholz.PowerCache.single_block_minimum
+#print axioms Scholz.PowerCache.carry_free_minimum

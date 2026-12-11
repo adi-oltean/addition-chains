@@ -9,7 +9,7 @@ inductive Star : Nat → List Nat → Prop where
   | one : Star 1 []
   | add {t xs b} : Star t xs → b∈t::xs → 0<b → Star (t+b) (t::xs)
 
-private theorem CarryFree.doubleHead (c : CarryFree t xs d j) (pos : 0<t) (k : Nat) :
+theorem CarryFree.doubleHead (c : CarryFree t xs d j) (pos : 0<t) (k : Nat) :
     ∃ ys, CarryFree (2^k*t) ys (d+k) j ∧ ∀ w∈t::xs, w∈2^k*t::ys := by
   induction k with
   | zero => exact ⟨xs,by simpa,by simp⟩

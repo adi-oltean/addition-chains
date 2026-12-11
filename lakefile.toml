@@ -101,3 +101,9 @@ name = "ScholzStableMersenne"
 
 [[lean_lib]]
 name = "ScholzTranspose"
+
+[[lean_lib]]
+name = "ScholzBitPaths"
+
+[[lean_lib]]
+name = "ScholzPowerCache"
