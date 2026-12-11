@@ -34,4 +34,4 @@ typst compile --ignore-system-fonts paper/retained-blocks.typ paper/retained-blo
 | Ordinary-chain and polynomial-layout equivalence, and Clift’s width-99 example | `chain_iff_layout`, `clift_99` | [Costed layouts](ScholzTightCarry.lean) |
 | Exact three-bit cost with at most three expanded carries, and a five-carry lower bound at 501,203 | `three_bits_few_carries`, `ordinary_501203` | [Carry bounds](ScholzTightCarry.lean) |
 
-The Lean dependency `ksformal` supplies Neill Clift’s Knuth–Stolarsky theorem. The note credits the constructions it builds on and distinguishes Clift’s examples from the results developed here. [Pinned upstream source](https://github.com/NeillClift/knuth-stolarsky/tree/96698ca37fde50361f8b6a0d3d070ed56fcccb8e)
+The Lean dependency `ksformal` supplies Neill Clift’s 2026 proof of the Knuth–Stolarsky theorem. The note credits the constructions it builds on and distinguishes Clift’s examples from the results developed here. [Pinned upstream source](https://github.com/NeillClift/knuth-stolarsky/tree/96698ca37fde50361f8b6a0d3d070ed56fcccb8e)

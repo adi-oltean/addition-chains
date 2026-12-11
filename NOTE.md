@@ -22,7 +22,7 @@ This costs $19+7+20+41=87$ steps. The entries $8M(19)$, $4M(39)$ and $M(40)$ are
 
 ## A nine-bit family and a strict instance
 
-For $r\ge6$, put $n=34\cdot2^r+127$. The disjoint expression $2^{r+5}+2^{r+1}+127$ shows that $n$ has nine set bits. The carry construction, followed by a suffix that reuses its retained block, yields $\ell(M(n))\le n+r+8$. Clift’s formalization of the Knuth–Stolarsky bound gives $\ell(n)\ge (r+5)+\lceil\log_2 9\rceil=r+9$. Together these prove the Scholz–Brauer inequality for this family. [Carry suffix](ScholzSmallStrict.lean) · [Application of the population bound](ScholzPopulation.lean) · [Clift’s proof](https://www.additionchains.com/KnuthStolarsky.html)
+For $r\ge6$, put $n=34\cdot2^r+127$. The disjoint expression $2^{r+5}+2^{r+1}+127$ shows that $n$ has nine set bits. The carry construction, followed by a suffix that reuses its retained block, yields $\ell(M(n))\le n+r+8$. Clift’s 2026 formal proof of the Knuth–Stolarsky bound gives $\ell(n)\ge (r+5)+\lceil\log_2 9\rceil=r+9$. Together these prove the Scholz–Brauer inequality for this family. [Carry suffix](ScholzSmallStrict.lean) · [Application of the population bound](ScholzPopulation.lean) · [Clift’s proof](https://www.additionchains.com/KnuthStolarsky.html)
 
 The binary method for the input takes $r+13$ additions. The 11-step chain `1, 2, 3, 4, 7, 14, 17, 31, 34, 62, 124, 127` retains 34 and 127. Interleave $r$ doublings of 34 in increasing order, then add 127. The resulting chain takes at most $r+12$ steps, saving at least one addition over the binary method for each exponent in the family. [Lean family statements](AdditionChains.lean)
 

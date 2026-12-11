@@ -136,7 +136,7 @@ There is a six-addition input chain $1,2,4,8,9,13,16$ containing both auxiliary 
 
 [2] Hatem M. Bahig. #link("https://doi.org/10.7546/nntdm.2022.28.2.276-280")[A note on the Aiello–Subbarao conjecture on addition chains]. _Notes on Number Theory and Discrete Mathematics_ 28(2), 276–280, 2022.
 
-[3] Neill Clift. #link("https://www.additionchains.com/KnuthStolarsky.html")[The Knuth–Stolarsky Conjecture]. Statement and formal proof.
+[3] Neill Clift. #link("https://www.additionchains.com/KnuthStolarsky.html")[The Knuth–Stolarsky Conjecture]. Statement and formal proof, 2026.
 
 [4] Harry Altman. #link("https://arxiv.org/abs/1409.1627")[Internal structure of addition chains: well-ordering]. _Theoretical Computer Science_ 721, 54–69, 2018.
 
