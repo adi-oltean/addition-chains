@@ -2,6 +2,17 @@
 
 A chain for $2^{79}-1$ can retain blocks of widths 19, 39, and 40 in 87 additions. The shortest carry-free chain retaining those widths takes 88. The paper proves this separation for an infinite family. It then uses a retained block to prove strict Scholz–Brauer inequality for every $2^j(143\cdot2^k+71)$ with $k\ge187$ and $j\ge0$, and obtains arbitrarily large strict examples at every small-step count from five onward. [Paper (PDF)](paper/retained-blocks.pdf) · [Typst source](paper/retained-blocks.typ) · [Companion note](NOTE.md)
 
+## Carry lower bounds for Mersenne addition chains
+
+For an exponent $n$ with three set bits, write $L=\lfloor\log_2 n\rfloor$. If $k\ge1$ and $L\ge7k+8$, the minimum cost under fewer than $2^k$ expanded carries is exactly $n+L+1$. A carry-free construction attains it. For any exponent with at least three set bits under the same width hypothesis, a layout at cost $n+L$ would require at least $2^k$ expanded carries. [Second paper (PDF)](paper/carry-lower-bounds.pdf) · [Typst source](paper/carry-lower-bounds.typ) · [Lean proof](ScholzTightCarry/Window.lean)
+
+To verify the second paper from the repository root, run:
+
+```sh
+lake build +ScholzTightCarry.Window
+lake env lean paper/CarryAudit.lean
+```
+
 ## Check the proofs
 
 With `elan` and Git installed, run these commands from the repository root. The toolchain and dependency revisions are pinned. On a new machine the first build fetches dependencies and can take substantially longer than later builds.
